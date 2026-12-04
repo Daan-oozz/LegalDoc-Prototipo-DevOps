@@ -1,14 +1,26 @@
-# LexVault Pro - Gestor Documental Legal (Prototipo DevOps)
+# LexVault Pro — Gestor Documental Legal con Versionado Inmutable y DevOps
 
-Este repositorio contiene el prototipo funcional web para el sistema de control de versiones de documentos legales.
+Sistema web empresarial orientado a firmas de abogados para centralizar expedientes jurídicos, automatizar el control de versiones sin sobreescritura y registrar una pista de auditoría forense inmutable. Desarrollado bajo el paradigma de **Programación Orientada a Objetos (POO)** en TypeScript, persistencia relacional en **MySQL 8.0** y orquestación mediante **Docker Compose**.
 
-El proyecto está empaquetado utilizando **Docker** para garantizar un entorno de ejecución estandarizado y local, aplicando los principios fundamentales de la metodología DevOps e integración continua, asegurando que se ejecute sin problemas de compatibilidad.
+---
 
-## Instrucciones Básicas de Instalación
+## Arquitectura y Stack Tecnológico
 
-Para ejecutar este prototipo en su máquina local, asegúrese de tener instalado [Docker Desktop](https://www.docker.com/products/docker-desktop).
+* **Backend:** Node.js v20 LTS, TypeScript v5.x, Express v4.x (Arquitectura en capas: Modelos de Dominio, Patrón Repositorio, Servicios, Middlewares y Controladores).
+* **Base de Datos:** MySQL 8.0 (Motor transaccional InnoDB con esquema relacional e integridad referencial).
+* **Frontend:** HTML5 Semántico, Tailwind CSS y JavaScript ES6+ Modular.
+* **Almacenamiento Binario:** Multer sobre volumen persistente `/uploads`.
+* **DevOps y Calidad:** Docker, Docker Compose v2, Jest (pruebas unitarias) y GitHub Actions (CI).
+
+---
+
+## Instrucciones de Despliegue Local (Docker Compose)
+
+### Requisitos Previos
+* Tener instalado y en ejecución **Docker Desktop**.
+* Puertos `8080` y `3306` disponibles en el equipo anfitrión.
 
 ### Paso 1: Clonar el repositorio
-Descargue el código fuente en su equipo ejecutando en su terminal:
 ```bash
 git clone https://github.com/Daan-oozz/LegalDoc-Prototipo-DevOps.git
+cd LegalDoc-Prototipo-DevOps

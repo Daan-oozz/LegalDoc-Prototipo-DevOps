@@ -1,0 +1,54 @@
+networks:
+  lexvault-net:
+    driver: bridge
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: lexvault_mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root_secure_password}
+      MYSQL_DATABASE: ${DB_NAME:-lexvault_db}
+      MYSQL_USER: ${DB_USER:-lexvault_user}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-lexvault_password}
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - lexvault_db_data:/var/lib/mysql
+    networks:
+      - lexvault-net
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${DB_ROOT_PASSWORD:-root_secure_password}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: lexvault_backend
+    restart: always
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PORT: ${PORT:-8080}
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_USER: ${DB_USER:-lexvault_user}
+      DB_PASSWORD: ${DB_PASSWORD:-lexvault_password}
+      DB_NAME: ${DB_NAME:-lexvault_db}
+      JWT_SECRET: ${JWT_SECRET:-lexvault_super_secret_key_2026}
+      NODE_ENV: ${NODE_ENV:-production}
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./uploads:/app/uploads
+    networks:
+      - lexvault-net
+
+volumes:
+  lexvault_db_data:

@@ -1,11 +1,17 @@
-# Usamos una imagen oficial y ligera de Nginx
-FROM nginx:alpine
+FROM node:20-alpine AS builder
+WORKDIR /app
+COPY package*.json tsconfig.json ./
+RUN npm install
+COPY src/ ./src
+RUN npm run build
 
-# Copiamos el contenido de nuestra carpeta 'src' al directorio público del servidor
-COPY ./src /usr/share/nginx/html
-
-# Exponemos el puerto 80 para acceder desde el navegador
-EXPOSE 80
-
-# Comando por defecto para mantener el servidor corriendo
-CMD ["nginx", "-g", "daemon off;"]
+FROM node:20-alpine AS runner
+WORKDIR /app
+ENV NODE_ENV=production
+COPY package*.json ./
+RUN npm install --omit=dev
+COPY --from=builder /app/dist ./dist
+COPY public/ ./public
+RUN mkdir -p uploads
+EXPOSE 8080
+CMD ["node", "dist/server.js"]
