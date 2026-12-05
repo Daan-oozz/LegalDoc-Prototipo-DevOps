@@ -1,3 +1,6 @@
+SET NAMES utf8mb4;
+SET CHARACTER SET utf8mb4;
+
 CREATE DATABASE IF NOT EXISTS lexvault_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE lexvault_db;
 
@@ -8,7 +11,7 @@ CREATE TABLE IF NOT EXISTS usuarios (
     password_hash VARCHAR(255) NOT NULL,
     rol ENUM('Socio', 'Abogado', 'Asistente') NOT NULL,
     creado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS expedientes (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -19,7 +22,7 @@ CREATE TABLE IF NOT EXISTS expedientes (
     usuario_creador_id INT NOT NULL,
     actualizado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     CONSTRAINT fk_expedientes_usuario FOREIGN KEY (usuario_creador_id) REFERENCES usuarios(id) ON DELETE RESTRICT
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS versiones_documento (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -34,7 +37,7 @@ CREATE TABLE IF NOT EXISTS versiones_documento (
     CONSTRAINT fk_versiones_expediente FOREIGN KEY (expediente_id) REFERENCES expedientes(id) ON DELETE RESTRICT,
     CONSTRAINT fk_versiones_usuario FOREIGN KEY (subido_por_id) REFERENCES usuarios(id) ON DELETE RESTRICT,
     CONSTRAINT uq_expediente_version UNIQUE (expediente_id, numero_version)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS auditoria_logs (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -45,27 +48,27 @@ CREATE TABLE IF NOT EXISTS auditoria_logs (
     fecha_hora TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT fk_auditoria_usuario FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE RESTRICT,
     CONSTRAINT fk_auditoria_expediente FOREIGN KEY (expediente_id) REFERENCES expedientes(id) ON DELETE SET NULL
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Usuarios iniciales (contraseña de prueba verificada para los 3 usuarios: secret)
+-- Usuarios iniciales (contraseña para los 3: secret)
 INSERT INTO usuarios (id, nombre, email, password_hash, rol) VALUES
-(1, 'Dairo Mosquera', 'socio@firma.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'Socio'),
+(1, 'Dr. Alejandro Gómez', 'socio@firma.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'Socio'),
 (2, 'Carlos Mendoza', 'abogado@firma.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'Abogado'),
 (3, 'Laura Sánchez', 'asistente@firma.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'Asistente');
 
--- Expedientes iniciales (coherentes con capturas de Actividad 4)
+-- Expedientes iniciales
 INSERT INTO expedientes (id, codigo_caso, titulo, version_actual, estado, usuario_creador_id) VALUES
 (1, 'CASO-2026-001', 'Contrato_Arrendamiento_Local_01.pdf', 'v1.0', 'Revisión Pendiente', 1),
 (2, 'CASO-2026-002', 'Poder_General_Representacion.pdf', 'v2.1', 'Aprobado', 2),
 (3, 'CASO-2026-003', 'Demanda_Laboral_Caso405.docx', 'v1.3', 'Borrador', 3);
 
--- Versiones históricas iniciales
+-- Versiones históricas iniciales (vinculadas a archivos reales en uploads/seed_*)
 INSERT INTO versiones_documento (id, expediente_id, numero_version, nombre_archivo_original, nombre_archivo_disco, ruta_relativa, tamano_bytes, subido_por_id) VALUES
-(1, 1, 'v1.0', 'Contrato_Arrendamiento_Local_01.pdf', 'seed_contrato_v1_0.pdf', 'uploads/seed_contrato_v1_0.pdf', 542000, 1),
-(2, 2, 'v1.0', 'Poder_General_Representacion_Base.pdf', 'seed_poder_v1_0.pdf', 'uploads/seed_poder_v1_0.pdf', 320000, 2),
-(3, 2, 'v2.1', 'Poder_General_Representacion.pdf', 'seed_poder_v2_1.pdf', 'uploads/seed_poder_v2_1.pdf', 345000, 2),
-(4, 3, 'v1.0', 'Demanda_Laboral_Borrador.docx', 'seed_demanda_v1_0.docx', 'uploads/seed_demanda_v1_0.docx', 189000, 3),
-(5, 3, 'v1.3', 'Demanda_Laboral_Caso405.docx', 'seed_demanda_v1_3.docx', 'uploads/seed_demanda_v1_3.docx', 204000, 3);
+(1, 1, 'v1.0', 'Contrato_Arrendamiento_Local_01.pdf', 'seed_contrato_v1_0.pdf', 'uploads/seed_contrato_v1_0.pdf', 1024, 1),
+(2, 2, 'v1.0', 'Poder_General_Representacion_Base.pdf', 'seed_poder_v1_0.pdf', 'uploads/seed_poder_v1_0.pdf', 1024, 2),
+(3, 2, 'v2.1', 'Poder_General_Representacion.pdf', 'seed_poder_v2_1.pdf', 'uploads/seed_poder_v2_1.pdf', 1024, 2),
+(4, 3, 'v1.0', 'Demanda_Laboral_Borrador.docx', 'seed_demanda_v1_0.docx', 'uploads/seed_demanda_v1_0.docx', 2048, 3),
+(5, 3, 'v1.3', 'Demanda_Laboral_Caso405.docx', 'seed_demanda_v1_3.docx', 'uploads/seed_demanda_v1_3.docx', 2048, 3);
 
 -- Registros iniciales de auditoría
 INSERT INTO auditoria_logs (usuario_id, expediente_id, accion, detalle) VALUES
