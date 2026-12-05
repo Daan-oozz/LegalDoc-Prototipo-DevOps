@@ -4,6 +4,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const loginSubmitBtn = document.getElementById('loginSubmitBtn');
     const emailInput = document.getElementById('email');
     const passwordInput = document.getElementById('password');
+    const togglePasswordBtn = document.getElementById('togglePasswordBtn');
+    const eyeIcon = document.getElementById('eyeIcon');
+    const eyeOffIcon = document.getElementById('eyeOffIcon');
 
     // Si ya existe sesión activa, redirigir directamente al dashboard
     if (localStorage.getItem('lexvault_token') && localStorage.getItem('lexvault_usuario')) {
@@ -11,11 +14,21 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
     }
 
+    // Mostrar u ocultar contraseña al pulsar el ícono del ojo
+    if (togglePasswordBtn) {
+        togglePasswordBtn.addEventListener('click', () => {
+            const esOculta = passwordInput.type === 'password';
+            passwordInput.type = esOculta ? 'text' : 'password';
+            eyeIcon.classList.toggle('hidden', esOculta);
+            eyeOffIcon.classList.toggle('hidden', !esOculta);
+        });
+    }
+
     // Botones de autocompletado rápido para pruebas de roles
     document.querySelectorAll('.demo-role-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
             emailInput.value = btn.getAttribute('data-demo-email') || '';
-            passwordInput.value = 'LexVault2026*';
+            passwordInput.value = 'secret';
             errorMessage.classList.add('hidden');
         });
     });
@@ -45,7 +58,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 throw new Error(data.error || 'Credenciales incorrectas. Intente de nuevo.');
             }
 
-            // Persistir token JWT y perfil polimórfico del usuario
             localStorage.setItem('lexvault_token', data.token);
             localStorage.setItem('lexvault_usuario', JSON.stringify(data.usuario));
 
