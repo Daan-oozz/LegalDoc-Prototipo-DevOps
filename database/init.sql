@@ -52,9 +52,9 @@ CREATE TABLE IF NOT EXISTS auditoria_logs (
 
 -- Usuarios iniciales (contraseña para los 3: secret)
 INSERT INTO usuarios (id, nombre, email, password_hash, rol) VALUES
-(1, 'Dr. Alejandro Gómez', 'socio@firma.com', '$2a$10$zxeivKD6ODlIZUMsINJQDOofTGMNhzt1EF5VANioCQoRKfTXYVCWi', 'Socio'),
-(2, 'Carlos Mendoza', 'abogado@firma.com', '$2a$10$zxeivKD6ODlIZUMsINJQDOofTGMNhzt1EF5VANioCQoRKfTXYVCWi', 'Abogado'),
-(3, 'Laura Sánchez', 'asistente@firma.com', '$2a$10$zxeivKD6ODlIZUMsINJQDOofTGMNhzt1EF5VANioCQoRKfTXYVCWi', 'Asistente');
+(1, 'Dr. Alejandro Gómez', 'socio@firma.com', '$2a$10$YEKmp9txucGAGz0FJgIlROF09byw7f5/3qkt/EiFgmc0KgFBM0O76', 'Socio'),
+(2, 'Carlos Mendoza', 'abogado@firma.com', '$2a$10$YEKmp9txucGAGz0FJgIlROF09byw7f5/3qkt/EiFgmc0KgFBM0O76', 'Abogado'),
+(3, 'Laura Sánchez', 'asistente@firma.com', '$2a$10$YEKmp9txucGAGz0FJgIlROF09byw7f5/3qkt/EiFgmc0KgFBM0O76', 'Asistente');
 
 -- Expedientes iniciales
 INSERT INTO expedientes (id, codigo_caso, titulo, version_actual, estado, usuario_creador_id) VALUES
